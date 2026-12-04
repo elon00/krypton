@@ -1,12 +1,9 @@
+-- Grounded in krypton (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def kryptonUnitCostWei : Nat := 100000
+def kryptonMaxCap : Nat := 10000
+def kryptonDecimals : Nat := 18
+inductive KryptonErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
